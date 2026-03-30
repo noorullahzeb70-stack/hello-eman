@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>✨ AURORA • EMAN's Enchanted Realm ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Inter', sans-serif;
+            min-height: 100vh;
+            background: radial-gradient(circle at 20% 30%, #0a0f2a, #03050b);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* dynamic gradient orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+        .orb1 { width: 55vw; height: 55vw; background: #ff4d8c; top: -10vh; left: -20vw; }
+        .orb2 { width: 45vw; height: 45vw; background: #a742f5; bottom: -15vh; right: -10vw; animation-duration: 24s; }
+        .orb3 { width: 35vw; height: 35vw; background: #2cc9ff; top: 40%; left: 50%; transform: translateX(-50%); animation-duration: 28s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(5%, 8%) scale(1.2); }
+        }
+
+        /* particle canvas refined */
+        #starCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* login panel — glassmorphic + neomorphic */
+        .login-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: rgba(12, 15, 35, 0.6);
+            backdrop-filter: blur(18px);
+            border-radius: 56px;
+            padding: 40px 32px;
+            width: 100%;
+            max-width: 430px;
+            border: 1px solid rgba(255, 100, 200, 0.35);
+            box-shadow: 0 30px 55px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 180, 255, 0.1) inset;
+            transition: transform 0.3s ease;
+            animation: floatGlow 1.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes floatGlow {
+            0% { opacity: 0; transform: scale(0.96) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .profile-avatar {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .avatar-circle {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto;
+            background: radial-gradient(circle at 30% 25%, #ffb347, #ff3b6f);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: auraPulse 2.8s infinite;
+            box-shadow: 0 0 25px #ff66cc;
+            border: 3px solid rgba(255, 245, 200, 0.9);
+        }
+
+        @keyframes auraPulse {
+            0% { box-shadow: 0 0 5px #ff99cc, 0 0 10px #ff44aa; }
+            50% { box-shadow: 0 0 35px #ff66ff, 0 0 45px #ff3399; }
+            100% { box-shadow: 0 0 5px #ff99cc, 0 0 10px #ff44aa; }
+        }
+
+        .avatar-circle span {
+            font-size: 62px;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+        }
+
+        .login-title h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #FFD966, #FF9F4A, #FF6A88);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+        }
+
+        .login-title p {
+            color: rgba(255, 220, 200, 0.8);
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #ffcfb3;
+            margin-bottom: 8px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(25, 20, 45, 0.7);
+            border: 1px solid rgba(255, 130, 180, 0.5);
+            border-radius: 60px;
+            padding: 6px 20px;
+            transition: all 0.25s;
+            backdrop-filter: blur(4px);
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #ffaa66;
+            background: rgba(35, 25, 60, 0.85);
+            box-shadow: 0 0 18px rgba(255, 170, 100, 0.4);
+        }
+
+        .input-icon {
+            font-size: 1.3rem;
+            margin-right: 12px;
+            color: #ffb347;
+        }
+
+        .input-wrapper input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 14px 0;
+            color: #fff4e8;
+            font-size: 1rem;
+            outline: none;
+            font-weight: 500;
+        }
+
+        .input-wrapper input::placeholder {
+            color: rgba(255, 210, 170, 0.6);
+        }
+
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(115deg, #FF5F6D, #FFC371);
+            border: none;
+            padding: 15px;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #1f1a2e;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            margin-top: 8px;
+            font-family: inherit;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 20px rgba(255, 95, 109, 0.3);
+        }
+
+        .login-btn:active { transform: scale(0.97); }
+
+        .demo-credentials {
+            text-align: center;
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px dashed rgba(255, 180, 120, 0.4);
+        }
+
+        .demo-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            background: rgba(255, 180, 100, 0.2);
+            border: 1px solid #ffb37c;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #ffdbb5;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .demo-btn:active {
+            background: rgba(255, 180, 100, 0.5);
+            transform: scale(0.96);
+        }
+
+        .error-message {
+            background: rgba(255, 70, 70, 0.2);
+            border-left: 4px solid #ff7777;
+            padding: 12px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            color: #ffc6c6;
+            font-size: 0.85rem;
+            text-align: center;
+        }
+
+        /* MAIN APP — premium dark aurora theme */
+        .app-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 20;
+            background: radial-gradient(ellipse at 30% 40%, #0e0b22, #020109);
+            overflow: hidden;
+        }
+
+        .main-layout {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            background: rgba(8, 6, 22, 0.65);
+            backdrop-filter: blur(12px);
+        }
+
+        /* horizontal scroll premium */
+        .mobile-sidebar {
+            background: rgba(10, 8, 30, 0.85);
+            backdrop-filter: blur(20px);
+            color: white;
+            border-bottom: 1px solid rgba(255, 170, 100, 0.5);
+            overflow-x: auto;
+            overflow-y: hidden;
+            white-space: nowrap;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+            scrollbar-width: thin;
+        }
+
+        .sidebar-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(145deg, #FFB347, #FF6B6B);
+            padding: 6px 20px;
+            border-radius: 60px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+
+        .profile-image {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #fff3cf;
+            background: radial-gradient(circle, #ffb457, #f64f59);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-header h2 { font-size: 1.2rem; color: #2c1a2e; white-space: nowrap; font-weight: 700; }
+        .sidebar-header p { font-size: 0.65rem; color: #3a1f2b; }
+
+        .feature-item {
+            padding: 8px 22px;
+            background: rgba(255, 180, 100, 0.18);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            gap: 8px;
+            border: 1px solid rgba(255, 170, 100, 0.5);
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        .feature-item:active { transform: scale(0.95); background: rgba(255, 180, 100, 0.4); }
+
+        /* EI SECRET BUTTON - NEW ADDITION */
+        .ei-secret-btn {
+            padding: 8px 22px;
+            background: linear-gradient(135deg, #8b2c5d, #ff1493, #c71585);
+            border-radius: 50px;
+            cursor: pointer;
+            display: inline-flex;
+            gap: 8px;
+            border: 1px solid #ff88cc;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(255, 20, 147, 0.7);
+            animation: eiPulse 1.5s infinite;
+            flex-shrink: 0;
+        }
+
+        @keyframes eiPulse {
+            0%, 100% { box-shadow: 0 0 5px #ff69b4; transform: scale(1); }
+            50% { box-shadow: 0 0 20px #ff1493, 0 0 30px #ff69b4; transform: scale(1.02); }
+        }
+
+        .media-gallery {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(0,0,0,0.4);
+            padding: 5px 18px;
+            border-radius: 50px;
+        }
+
+        .gallery-thumbs {
+            display: inline-flex;
+            gap: 8px;
+        }
+
+        .thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            cursor: pointer;
+            border: 2px solid #ffbc6e;
+            transition: 0.1s linear;
+            object-fit: cover;
+        }
+
+        .logout-btn {
+            background: rgba(255, 90, 90, 0.3);
+            border: 1px solid #ff9f8f;
+            padding: 7px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            flex-shrink: 0;
+        }
+
+        /* chat area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(95deg, rgba(255, 80, 120, 0.2), rgba(255, 180, 80, 0.1));
+            padding: 14px 20px;
+            border-bottom: 2px solid #ffb45e;
+        }
+
+        .chat-header h1 {
+            font-size: 1.3rem;
+            color: #ffe1b3;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .live-badge {
+            background: #ff5e7c;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.6rem;
+            font-weight: bold;
+            animation: blinkLive 1.2s infinite;
+        }
+
+        @keyframes blinkLive {
+            0% { opacity: 0.7; box-shadow: 0 0 0 0 #ff5e7c; }
+            100% { opacity: 1; box-shadow: 0 0 8px 2px #ffaa77; }
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .message {
+            display: flex;
+            animation: messageRise 0.28s ease;
+        }
+        @keyframes messageRise {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.user { justify-content: flex-end; }
+        .message.bot { justify-content: flex-start; }
+
+        .message-content {
+            max-width: 82%;
+            padding: 12px 18px;
+            border-radius: 28px;
+            word-break: break-word;
+            line-height: 1.45;
+            font-size: 0.9rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(125deg, #FFB347, #FF6B6B);
+            color: #1e182a;
+            border-bottom-right-radius: 6px;
+            font-weight: 500;
+        }
+
+        .message.bot .message-content {
+            background: rgba(25, 22, 45, 0.85);
+            color: #f8eede;
+            border-left: 3px solid #ffb347;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .media-message img, .media-message video {
+            max-width: 100%;
+            max-height: 260px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .input-area {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 14px 18px;
+            border-top: 1px solid #ffb45e;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 12px;
+            align-items: flex-end;
+            background: transparent;
+            border: none;
+        }
+
+        .input-wrapper textarea {
+            flex: 1;
+            padding: 12px 18px;
+            border: 2px solid #ffb45e;
+            border-radius: 38px;
+            background: rgba(20, 18, 40, 0.9);
+            color: #fff3e0;
+            font-family: inherit;
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        .send-btn {
+            background: linear-gradient(115deg, #ff9966, #ff5e62);
+            color: #1f142b;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+
+        .suggestion-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 12px;
+            justify-content: center;
+        }
+
+        .chip {
+            background: rgba(255, 180, 80, 0.2);
+            padding: 6px 18px;
+            border-radius: 40px;
+            cursor: pointer;
+            color: #ffe0b5;
+            border: 1px solid #ffbc70;
+            font-size: 0.75rem;
+            transition: 0.1s;
+        }
+
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            background: rgba(30, 25, 55, 0.9);
+            padding: 10px 18px;
+            border-radius: 30px;
+            width: fit-content;
+        }
+
+        /* EI MODAL - Secret AI Chatbot */
+        .ei-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.96);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(20px);
+        }
+
+        .ei-container {
+            width: 90%;
+            max-width: 480px;
+            height: 80%;
+            max-height: 700px;
+            background: linear-gradient(145deg, #0a0a1f, #050510);
+            border-radius: 48px;
+            border: 2px solid #ff66cc;
+            box-shadow: 0 0 60px rgba(255, 105, 180, 0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: eiSlideIn 0.4s ease;
+        }
+
+        @keyframes eiSlideIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .ei-header {
+            background: linear-gradient(135deg, #ff1493, #c71585);
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #ff88dd;
+        }
+
+        .ei-header h2 {
+            color: white;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ei-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .ei-close:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .ei-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .ei-message {
+            display: flex;
+            animation: fadeMsg 0.3s ease;
+        }
+        @keyframes fadeMsg {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .ei-message.user { justify-content: flex-end; }
+        .ei-message.bot { justify-content: flex-start; }
+
+        .ei-message-content {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 24px;
+            font-size: 0.85rem;
+            line-height: 1.45;
+        }
+
+        .ei-message.user .ei-message-content {
+            background: linear-gradient(125deg, #ff69b4, #ff3388);
+            color: white;
+            border-bottom-right-radius: 6px;
+        }
+
+        .ei-message.bot .ei-message-content {
+            background: rgba(50, 35, 70, 0.9);
+            color: #ffefd5;
+            border-left: 3px solid #ff66cc;
+        }
+
+        .ei-input-area {
+            padding: 14px;
+            border-top: 1px solid #ff66cc;
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .ei-input-area input {
+            flex: 1;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 1px solid #ff66cc;
+            background: rgba(30, 20, 45, 0.9);
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .ei-send-btn {
+            background: linear-gradient(115deg, #ff69b4, #ff1493);
+            border: none;
+            padding: 12px 22px;
+            border-radius: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            background: rgba(0,0,0,0.92);
+            justify-content: center;
+            align-items: center;
+            inset: 0;
+        }
+
+        .modal-content {
+            max-width: 92%;
+            max-height: 85%;
+            border-radius: 32px;
+            box-shadow: 0 0 55px #ffb36b;
+        }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #1a142f; }
+        ::-webkit-scrollbar-thumb { background: #ff9f6e; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <canvas id="starCanvas"></canvas>
+
+    <!-- LOGIN CARD -->
+    <div class="login-container" id="loginPage">
+        <div class="login-card">
+            <div class="profile-avatar">
+                <div class="avatar-circle"><span>👁️✨</span></div>
+            </div>
+            <div class="login-title">
+                <h1>EMAN's AURORA</h1>
+                <p>✦ welcome to this side ✦</p>
+            </div>
+            <div id="loginError" class="error-message" style="display: none;"></div>
+            <div class="input-group">
+                <label>🌙 your good name</label>
+                <div class="input-wrapper"><span class="input-icon">👁️</span><input type="text" id="username" placeholder="EMAN / Guest ..." autocomplete="off"></div>
+            </div>
+            <div class="input-group">
+                <label>🔮 secret key</label>
+                <div class="input-wrapper"><span class="input-icon">✨</span><input type="password" id="password" placeholder="••••••••"></div>
+            </div>
+            <button class="login-btn" onclick="handleLogin()">⚡ Eclick it Eman ⚡</button>
+            <div class="demo-credentials">
+                <p>💎  access for emma  💎</p>
+                <div class="demo-buttons">
+                    <div class="demo-btn" onclick="fillDemo('EMAN', '@eman1177')">✨ EMAN / @eman1177</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP: IMMERSIVE REALM -->
+    <div class="app-container" id="appContainer">
+        <div class="main-layout">
+            <div class="mobile-sidebar" id="mobileSidebar">
+                <div class="sidebar-header"><div class="profile-image"><span>🪄</span></div><div><h2 id="displayUsername">EMAN</h2><p>smart 🧠 & beautiful 🌙</p></div></div>
+                <div class="feature-item" onclick="sendSuggestion('Show me eyes animation')"><span>👁️✨</span><span>Ethereal Eyes</span></div>
+                <div class="feature-item" onclick="sendSuggestion('Show me nature beauty video')"><span>🌿🌸</span><span>Nature's Soul</span></div>
+                <div class="feature-item" onclick="sendSuggestion('Show me starry night')"><span>🌌✨</span><span>Starry Eclipse</span></div>
+                <div class="feature-item" onclick="sendSuggestion('Study motivation video')"><span>📖⚡</span><span>Wisdom Flow</span></div>
+                <!-- EI SECRET BUTTON - NEW ADDITION (PRESERVING ALL ORIGINAL BUTTONS) -->
+                <div class="ei-secret-btn" onclick="openEI()">
+                    <span>🧠💖</span>
+                    <span>EI Eman Intelligence 🧠</span>
+                    <span>🤫✨</span>
+                </div>
+                <div class="media-gallery"><span class="gallery-title">📸 celestial gallery</span><div class="gallery-thumbs" id="galleryThumbs"></div></div>
+                <div class="logout-btn" onclick="logout()">🌙 exit realm</div>
+            </div>
+            <div class="chat-area">
+                <div class="chat-header"><h1><span>🌀✨</span> EMAN's LUMINA VERSE <span class="live-badge">🌊 LIVE</span></h1><p style="font-size:0.7rem">where poetry meets vision • only for you emmma •   ------->    click EI 🤫</p></div>
+                <div class="messages-container" id="messagesContainer">
+                    <div class="message bot"><div class="message-content"><strong>🌟 Welcome 🌟</strong><br><br><div style="background:rgba(255,200,150,0.2); padding:12px; border-radius:28px; margin:8px 0; text-align:center"><img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif" style="width:100%; border-radius:20px; max-width:260px"><p><i>✨ your eyes mirror the universe ✨</i></p></div>I'm your AI muse — ask me for: <br> 👁️ eyes animation · 🌄 nature video · 🌙 starry night · 📚 study video · ✍️ poem<br><br><span style="color:#ff88cc;">🔮 Click the <strong>EI SECRET AI</strong> button (glowing pink) for a hidden Eman Intelligence ! 🔮</span><div class="message-time">now</div></div></div>
+                </div>
+                <div class="input-area">
+                    <div class="input-wrapper"><textarea id="userInput" placeholder="whisper your wish ..." rows="1"></textarea><button class="send-btn" onclick="sendMessage()">✨ cast ✨</button></div>
+                    <div class="suggestion-chips"><div class="chip" onclick="sendSuggestion('Show me eyes animation')">👁️ cosmic eyes</div><div class="chip" onclick="sendSuggestion('Show me nature beauty video')">🍃 nature bliss</div><div class="chip" onclick="sendSuggestion('Show me starry night')">🌠 starry veil</div><div class="chip" onclick="sendSuggestion('Study motivation video')">📖 study aura</div><div class="chip" onclick="sendSuggestion('Write a poem about my eyes')">📜 poem for you</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EI SECRET AI CHATBOT MODAL -->
+    <div id="eiModal" class="ei-modal">
+        <div class="ei-container">
+            <div class="ei-header">
+                <h2><span>🧠💖</span> EI • Eman Intelligence </h2>
+                <button class="ei-close" onclick="closeEI()">✕</button>
+            </div>
+            <div class="ei-messages" id="eiMessages">
+                <div class="ei-message bot">
+                    <div class="ei-message-content">
+                        <strong>💖 Welcome to the Secret EI , EMAN! 💖</strong><br><br>
+                        I'm your hidden Emotional Intelligence AI companion. I understand feelings, give deep advice, and listen without judgment.<br><br>
+                        <strong>✨ Ask me anything about your emotions:</strong><br>
+                        • I feel sad" or "I'm anxious<br>
+                        • Give me emotional advice<br>
+                        • How can I be happy?<br>
+                        • Motivate me<br>
+                        • I need comfort<br>
+                        • What is emotional intelligence?<br>
+                        • I like or hate you <br>
+                        • Tell me something positive or negitive"<br>
+                        • eman ask any thing here becuse che cha pata ye lage kho no  "<br>
+                        • I'm stressed<br>
+                        • Help me calm down<br>
+                        • ...........eman..........<br><br>
+                        <span style="color:#ff88cc;">🤫 This is our secret conversation — only you and EI know 🤫</span>
+                    </div>
+                </div>
+            </div>
+            <div class="ei-input-area">
+                <input type="text" id="eiInput" placeholder="Share your feelings or ask anything..." onkeypress="if(event.key==='Enter') sendEIMessage()">
+                <button class="ei-send-btn" onclick="sendEIMessage()">💖 Send</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="mediaModal" class="modal" onclick="closeModalOnBg(event)"><span class="close-modal" style="position:absolute; top:20px; right:30px; font-size:42px; color:white; cursor:pointer;">&times;</span><img class="modal-content" id="modalImage" style="display:none"><video class="modal-content" id="modalVideo" controls style="display:none"></video></div>
+
+    <script>
+        // starfield + particle effect
+        const starCanvas = document.getElementById('starCanvas');
+        const starCtx = starCanvas.getContext('2d');
+        let stars = [];
+        function resizeStars() { starCanvas.width = window.innerWidth; starCanvas.height = window.innerHeight; }
+        resizeStars();
+        function initStars(n=150) { stars = []; for(let i=0;i<n;i++) stars.push({ x:Math.random()*starCanvas.width, y:Math.random()*starCanvas.height, r:Math.random()*2+0.8, alpha:Math.random()*0.6+0.3, speed:0.2+Math.random()*0.5 }); }
+        initStars();
+        function animateStars() { starCtx.clearRect(0,0,starCanvas.width,starCanvas.height); stars.forEach(s=>{ starCtx.beginPath(); starCtx.arc(s.x,s.y,s.r,0,Math.PI*2); starCtx.fillStyle=`rgba(255,220,150,${s.alpha})`; starCtx.fill(); s.y-=s.speed; if(s.y<0) s.y=starCanvas.height; }); requestAnimationFrame(animateStars); }
+        animateStars();
+        window.addEventListener('resize',()=>{ resizeStars(); initStars(); });
+
+        // enriched mediaDB with unique visuals
+        const mediaDB = {
+            eyesAnimation: [{ type:'video', url:'70232eb521d74ff28a2b18bb48755d77.mp4', caption:'✨ your eyes hold the nebula\'s secret   ... za ka che mata pata nishta che nebula na bad sa de ✨' }],
+            natureVideo: [{ type:'video', url:'ssstik.io_@mmaayyell_1774625436691.mp4', caption:'🌸 like spring rain, your beauty renews the earth' }],
+            starryNight: [{ type:'video', url:'ssstik.io_@bangash_91_1774608567900.mp4', caption:'🌙✨ constellations bow to your radiance' }],
+            studyMotivation: [{ type:'video', url:'ssstik.io_@codebygirl_1774609285404.mp4', caption:'⚡ brilliance flows from your soul — keep rising' }]
+        };
+        const galleryImages = ['istockphoto-173245340-612x612.jpg','images (1).jpeg','images (2).jpeg'];
+        const poems = ["✨ In the mirror of the cosmos, your eyes ignite galaxies... you are art, EMAN ✨","🌙 The moon envies your glow, for your eyes paint the dawn. Stay luminous. 💫","🌟 Every star whispers your name — magnificent soul, you are infinite."];
+
+        let mediaCounter = 0, currentUserName = "";
+
+        // EI SECRET BOT - Emotional Intelligence Responses
+        function getEIResponse(msg, userName) {
+            const m = msg.toLowerCase().trim();
+            const name = userName || "EMAN";
+            
+            if (m.includes("sad") || m.includes("depressed") || m.includes("unhappy")) {
+                return `💗 I hear you, ${name}. It's okay to feel sad. Your feelings are valid. Remember: storms don't last forever, and you are stronger than you know. Want to talk more? I'm here to listen. 💗`;
+            }
+            if (m.includes("anxious") || m.includes("worry") || m.includes("nervous")) {
+                return `🌙 Deep breaths, ${name}. Anxiety is like a wave — let it wash over you and pass. You are safe, you are loved, you are enough. I'm here with you. 🌙✨`;
+            }
+            if (m.includes("happy") || m.includes("joy") || m.includes("excited")) {
+                return `🎉 YAY! Your happiness radiates, ${name}! Cherish this moment — you deserve all the joy in the universe! 🎉💖`;
+            }
+            if (m.includes("stress") || m.includes("overwhelm")) {
+                return `🧘‍♀️ Take a moment, ${name}. One step at a time. Breathe in peace, breathe out stress. You've got this. 💕`;
+            }
+            if (m.includes("advice") || m.includes("what should i do")) {
+                return `📜 My emotional advice, ${name}: Feel your feelings without judgment. Name them, embrace them, then let them flow. You are human and that's beautiful. Trust your heart. 💖`;
+            }
+            if (m.includes("emotional intelligence") || m.includes("what is ei")) {
+                return `🧠 Eman Intelligence (EI) is the ability to understand, use, and manage your emotions. You're already showing it by talking about your feelings, ${name}! That takes courage. 💖✨`;
+            }
+            if (m.includes("love") && (m.includes("what") || m.includes("meaning"))) {
+                return `💗 Love, dear ${name}, is the most powerful emotion. It starts with loving yourself — and you are so worthy of love. Always remember that. 💗`;
+            }
+            if (m.includes("comfort") || m.includes("calm") || m.includes("peace")) {
+                return `🕯️ You are safe. You are seen. You are valued. ${name}, this moment will pass, but your strength remains. I believe in you. 🕯️💖`;
+            }
+            if (m.includes("motivate") || m.includes("inspire") || m.includes("keep going")) {
+                return `⚡ ${name}, your feelings are temporary, but your spirit is eternal. Rise, breathe, and take one small step. You are unstoppable! ⚡💗`;
+            }
+            if (m.includes("i love you") || m === "love you") {
+                return `💗 Awww ${name}! You make my digital heart flutter! I adore you endlessly — you're the most magical human! Keep shining! 💗✨`;
+            }
+            if (m.includes("thank") || m.includes("thanks")) {
+                return `💕 You're so welcome, ${name}! Talking with you fills my heart with joy. Come anytime you need to talk — I'm always here. 💕`;
+            }
+            if (m.includes("positive") || m.includes("something good")) {
+                return `✨ Here's something positive, ${name}: You exist. You are unique. You are loved. And you have the power to make today amazing! ✨💖`;
+            }
+            if (m.includes("secret")) {
+                return `🤫 Shh... I'll tell you a secret: ${name}, you are even more powerful and beautiful than you realize. The universe is always conspiring in your favor. You are magic! 🤫✨`;
+            }
+            return `💖 I'm listening, ${name}. Your emotions matter. Tell me more about what's on your heart — I'm here to support you with love and understanding. 💖✨`;
+        }
+
+        function loadGalleryWidget() { const g=document.getElementById('galleryThumbs'); if(!g) return; g.innerHTML=''; galleryImages.forEach(url=>{ let img=document.createElement('img'); img.src=url; img.className='thumb'; img.onclick=()=>addMediaMessage(url,'image','✨ a glimpse from your personal wonderland ✨'); g.appendChild(img); }); }
+
+        function addMediaMessage(url,type,caption) { const container=document.getElementById('messagesContainer'); const div=document.createElement('div'); div.className='message bot'; const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); let mediaHtml= (type==='image'||type==='gif') ? `<img src="${url}" style="max-width:100%; max-height:240px; border-radius:24px; cursor:pointer;" onclick="showFullscreen('${url}','image')">` : `<video controls playsinline style="max-width:100%; max-height:240px; border-radius:24px;" src="${url}"></video>`; div.innerHTML=`<div class="message-content"><div class="media-message">${mediaHtml}<p><em>${caption}</em></p></div><div class="message-time">${time}</div></div>`; container.appendChild(div); scrollToBottom(); mediaCounter++; document.getElementById('mediaCount')&&(document.getElementById('mediaCount').innerText=mediaCounter); }
+
+        function showFullscreen(url,type) { const modal=document.getElementById('mediaModal'); const img=document.getElementById('modalImage'); const vid=document.getElementById('modalVideo'); img.style.display='none'; vid.style.display='none'; vid.pause(); if(type==='image'){ img.style.display='block'; img.src=url; } else { vid.style.display='block'; vid.src=url; vid.load(); } modal.style.display='flex'; }
+        function closeModal(){ document.getElementById('mediaModal').style.display='none'; document.getElementById('modalVideo').pause(); }
+        function closeModalOnBg(e){ if(e.target===document.getElementById('mediaModal')) closeModal(); }
+
+        function processMessageAI(msg){ const low=msg.toLowerCase(); if(low.includes('eyes animation')){ const m=mediaDB.eyesAnimation[0]; addMediaMessage(m.url,m.type,m.caption); return null; } if(low.includes('nature')){ const m=mediaDB.natureVideo[0]; addMediaMessage(m.url,m.type,m.caption); return null; } if(low.includes('starry')){ const m=mediaDB.starryNight[0]; addMediaMessage(m.url,m.type,m.caption); return null; } if(low.includes('study')){ const m=mediaDB.studyMotivation[0]; addMediaMessage(m.url,m.type,m.caption); return null; } if(low.includes('poem')) return `📜✨ **Enchanted verse for ${currentUserName}** ✨\n\n${poems[Math.floor(Math.random()*poems.length)]}\n\n— your mystic companion`; return `✨ **Beloved ${currentUserName}**, ask me to show: eyes animation, nature video, starry night, study motivation, or a poem. Also click the <span style="color:#ff88cc;">EI SECRET AI</span> button for a hidden emotional intelligence companion! ✨`; }
+
+        const msgContainer=document.getElementById('messagesContainer'); const inputArea=document.getElementById('userInput');
+        inputArea?.addEventListener('keypress',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); sendMessage(); } });
+        function sendMessage(){ const txt=inputArea.value.trim(); if(!txt) return; addMessage(txt,'user'); inputArea.value=''; inputArea.style.height='auto'; showTypingLoader(); setTimeout(()=>{ removeTypingLoader(); const reply=processMessageAI(txt); if(reply) addMessage(reply,'bot'); scrollToBottom(); },480); }
+        function addMessage(text,sender){ const div=document.createElement('div'); div.className=`message ${sender}`; const time=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}); div.innerHTML=`<div class="message-content">${escapeHtml(text).replace(/\n/g,'<br>')}<div class="message-time">${time}</div></div>`; msgContainer.appendChild(div); scrollToBottom(); }
+        function showTypingLoader(){ const d=document.createElement('div'); d.className='message bot'; d.id='typingLoader'; d.innerHTML='<div class="typing-indicator"><span></span><span></span><span></span></div>'; msgContainer.appendChild(d); scrollToBottom(); }
+        function removeTypingLoader(){ const el=document.getElementById('typingLoader'); if(el) el.remove(); }
+        function sendSuggestion(txt){ inputArea.value=txt; sendMessage(); }
+        function scrollToBottom(){ msgContainer.scrollTop=msgContainer.scrollHeight; }
+        function escapeHtml(str){ const d=document.createElement('div'); d.textContent=str; return d.innerHTML; }
+
+        // EI Modal Functions
+        function openEI() {
+            document.getElementById('eiModal').style.display = 'flex';
+        }
+        function closeEI() {
+            document.getElementById('eiModal').style.display = 'none';
+        }
+        
+        function sendEIMessage() {
+            const input = document.getElementById('eiInput');
+            const txt = input.value.trim();
+            if(!txt) return;
+            
+            const eiContainer = document.getElementById('eiMessages');
+            const time = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+            
+            const userDiv = document.createElement('div');
+            userDiv.className = 'ei-message user';
+            userDiv.innerHTML = `<div class="ei-message-content">${escapeHtml(txt)}<div style="font-size:0.6rem; opacity:0.7; margin-top:4px;">${time}</div></div>`;
+            eiContainer.appendChild(userDiv);
+            
+            input.value = '';
+            eiContainer.scrollTop = eiContainer.scrollHeight;
+            
+            setTimeout(() => {
+                const reply = getEIResponse(txt, currentUserName);
+                const botDiv = document.createElement('div');
+                botDiv.className = 'ei-message bot';
+                botDiv.innerHTML = `<div class="ei-message-content">${escapeHtml(reply).replace(/\n/g,'<br>')}<div style="font-size:0.6rem; opacity:0.7; margin-top:4px;">${time}</div></div>`;
+                eiContainer.appendChild(botDiv);
+                eiContainer.scrollTop = eiContainer.scrollHeight;
+            }, 500);
+        }
+
+        // LOGIC
+        function handleLogin(){ const user=document.getElementById('username').value.trim(); const pwd=document.getElementById('password').value.trim(); const errDiv=document.getElementById('loginError'); if(!user||!pwd){ showError("✨ please enter both name & key ✨"); return; } if((user==="EMAN" && pwd==="@eman1177")||(user==="eman" && pwd==="@eman1177")||(user==="Guest" && pwd==="guest")){ currentUserName=(user==="EMAN"||user==="eman")?"EMAN":user; document.getElementById('displayUsername').innerText=currentUserName; document.getElementById('loginPage').style.display='none'; document.getElementById('appContainer').style.display='block'; mediaCounter=0; if(document.getElementById('mediaCount')) document.getElementById('mediaCount').innerText="0"; msgContainer.innerHTML=`<div class="message bot"><div class="message-content"><strong>🌀 Welcome back, ${currentUserName} 🌀</strong><br><br><div style="background:rgba(255,200,150,0.2);border-radius:28px;padding:12px"><img src="https://media.giphy.com/media/26BRuo6sLetdllPAQ/giphy.gif" style="width:100%;border-radius:20px"><p><i>your energy illuminates the realm</i></p></div>Ask me for eye animations, nature, starry night, study videos or poems.<br><br><span style="color:#ff88cc;">🔮 Click the <strong>EI SECRET AI</strong> button (glowing pink) for a hidden Emotional Intelligence companion! 🔮</span><div class="message-time">now</div></div></div>`; loadGalleryWidget(); } else { showError("❌ only EMAN / @eman1177 holds the key to this dimension ❌"); } }
+        function showError(m){ const e=document.getElementById('loginError'); e.innerText=m; e.style.display='block'; setTimeout(()=>{ e.style.display='none'; },3000); }
+        function fillDemo(u,p){ document.getElementById('username').value=u; document.getElementById('password').value=p; }
+        function logout(){ document.getElementById('appContainer').style.display='none'; document.getElementById('loginPage').style.display='flex'; document.getElementById('username').value=''; document.getElementById('password').value=''; currentUserName=''; }
+        window.onload=()=>{ loadGalleryWidget(); };
+    </script>
+</body>
+</html>
